@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arma tu PC 💻 - Recomendador Avanzado</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #9c27b0, #e91e63);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      background: #fff;
+      color: #4a148c;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    h1 { text-align: center; margin-bottom: 25px; color: #6a1b9a; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+    label { font-weight: 600; margin-bottom: 8px; display: block; font-size: 16px; color: #6a1b9a; }
+    select, button {
+      width: 100%; padding: 12px 15px; font-size: 16px;
+      border-radius: 8px; border: 2px solid #7b1fa2; outline: none;
+      margin-bottom: 20px; transition: all 0.3s ease;
+    }
+    select:focus, button:hover { border-color: #e91e63; box-shadow: 0 0 8px #e91e63; }
+    button { background-color: #7b1fa2; color: white; font-weight: 700; cursor: pointer; }
+    button:active { transform: scale(0.98); }
+    .result {
+      background: #f3e5f5; color: #4a148c; border-radius: 10px;
+      padding: 25px; margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(123, 31, 162, 0.3);
+    }
+    .necesidad {
+      font-weight: 700; font-size: 22px; margin-bottom: 20px;
+      text-align: center; color: #7b1fa2;
+      border-bottom: 2px solid #e91e63; padding-bottom: 10px;
+    }
+    .section { margin-bottom: 30px; }
+    .section h3 { margin-top: 0; color: #4a148c; border-left: 5px solid #e91e63; padding-left: 10px; font-weight: 700; font-size: 20px; }
+    .section h4 { margin-bottom: 12px; font-weight: 600; color: #6a1b9a; font-size: 18px; }
+    .item {
+      display: flex; align-items: center; margin-bottom: 15px;
+      background: #ede7f6; border-radius: 8px; padding: 10px;
+      box-shadow: 0 2px 8px rgba(123, 31, 162, 0.1); color: #4a148c;
+    }
+    .item img { width: 50px; height: 50px; margin-right: 15px; object-fit: contain; }
+    .item .info { display: flex; flex-direction: column; }
+    .item .info .name { font-weight: 700; font-size: 16px; }
+    .item .info .details { font-size: 14px; color: #7b1fa2; }
+    .total { font-size: 20px; font-weight: bold; text-align: center; color: #e91e63; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Arma tu Computadora 💻</h1>
+    <label for="uso">¿Para qué usarás tu PC?</label>
+    <select id="uso">
+      <option value="">-- Selecciona --</option>
+      <option value="oficina">Oficina / Tareas Básicas</option>
+      <option value="gaming">Gaming</option>
+      <option value="diseno">Diseño Gráfico / Edición</option>
+      <option value="programacion">Programación</option>
+    </select>
+    <label for="presupuesto">¿Cuál es tu presupuesto?</label>
+    <select id="presupuesto">
+      <option value="">-- Selecciona --</option>
+      <option value="economico">Económico 💸</option>
+      <option value="medio">Intermedio 💰</option>
+      <option value="alto">Premium 💎</option>
+    </select>
+    <button onclick="mostrarRecomendacion()">Ver recomendación</button>
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <script>
+    const nombresNecesidad = {
+      oficina: "Oficina / Tareas Básicas",
+      gaming: "Gaming",
+      diseno: "Diseño Gráfico / Edición",
+      programacion: "Programación",
+    };
+
+    const recomendaciones = {
+      oficina: {
+        economico: {
+          nombre: "PC Oficina Básica",
+          componentes: [
+            { name: "CPU: Intel i3-10100", precio: 400000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Procesador de gama básica." },
+            { name: "RAM: 8GB DDR4", precio: 120000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Memoria suficiente para multitarea." },
+            { name: "SSD 240GB SATA", precio: 100000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Disco rápido para SO y apps." }
+          ],
+          perifericos: [
+            { name: "Monitor 19'' HD", precio: 300000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Pantalla básica." },
+            { name: "Teclado USB", precio: 30000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Cómodo y funcional." },
+            { name: "Mouse óptico", precio: 25000, img: "https://cdn-icons-png.flaticon.com/128/1010/1010983.png", detalles: "Básico para uso diario." },
+            { name: "Windows 10 Home", precio: 50000, img: "https://cdn-icons-png.flaticon.com/128/732/732225.png", detalles: "Sistema operativo confiable." }
+          ]
+        },
+        medio: {
+          nombre: "PC Oficina Pro",
+          componentes: [
+            { name: "CPU: Intel i5-11400", precio: 650000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Rendimiento para multitarea." },
+            { name: "RAM: 16GB DDR4", precio: 220000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Más memoria para programas." },
+            { name: "SSD 480GB NVMe", precio: 180000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Disco ultrarrápido." }
+          ],
+          perifericos: [
+            { name: "Monitor 22'' Full HD IPS", precio: 500000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Mejor calidad de imagen." },
+            { name: "Teclado y mouse inalámbricos", precio: 100000, img: "https://cdn-icons-png.flaticon.com/128/1656/1656419.png", detalles: "Comodidad y libertad." },
+            { name: "Windows 11 Pro", precio: 60000, img: "https://cdn-icons-png.flaticon.com/128/732/732225.png", detalles: "Sistema actualizado." }
+          ]
+        },
+        alto: {
+          nombre: "PC Oficina Premium",
+          componentes: [
+            { name: "CPU: Intel i7-12700", precio: 1200000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Alto rendimiento." },
+            { name: "RAM: 32GB DDR4", precio: 450000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Multitarea pesada." },
+            { name: "SSD 1TB NVMe + HDD 2TB", precio: 600000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Velocidad y capacidad." }
+          ],
+          perifericos: [
+            { name: "Monitor 27'' QHD IPS", precio: 1200000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Pantalla profesional." },
+            { name: "Teclado mecánico RGB", precio: 300000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Máxima comodidad." },
+            { name: "Mouse gamer avanzado", precio: 250000, img: "https://cdn-icons-png.flaticon.com/128/1010/1010983.png", detalles: "Alta precisión." },
+            { name: "Windows 11 Pro", precio: 60000, img: "https://cdn-icons-png.flaticon.com/128/732/732225.png", detalles: "Última versión." }
+          ]
+        }
+      },
+      gaming: {
+        economico: {
+          nombre: "Gaming Entry Level",
+          componentes: [
+            { name: "CPU: Ryzen 5 3600", precio: 500000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Buen rendimiento." },
+            { name: "RAM: 16GB DDR4", precio: 220000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Para juegos modernos." },
+            { name: "GPU: GTX 1650", precio: 700000, img: "https://cdn-icons-png.flaticon.com/128/1055/1055687.png", detalles: "Ideal 1080p." },
+            { name: "SSD 512GB NVMe", precio: 200000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Carga rápida." }
+          ],
+          perifericos: [
+            { name: "Monitor 24'' 75Hz", precio: 600000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Pantalla adecuada." },
+            { name: "Teclado gamer básico", precio: 150000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Con retroiluminación." },
+            { name: "Mouse gamer básico", precio: 120000, img: "https://cdn-icons-png.flaticon.com/128/1010/1010983.png", detalles: "Preciso." },
+            { name: "Windows 10 Home", precio: 50000, img: "https://cdn-icons-png.flaticon.com/128/732/732225.png", detalles: "Compatible." }
+          ]
+        },
+        medio: {
+          nombre: "Gaming Mid Range",
+          componentes: [
+            { name: "CPU: i5-12600K", precio: 950000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Rendimiento gaming." },
+            { name: "RAM: 32GB DDR4", precio: 450000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Ideal multitarea." },
+            { name: "GPU: RTX 3060 Ti", precio: 1800000, img: "https://cdn-icons-png.flaticon.com/128/1055/1055687.png", detalles: "Gaming 1440p." },
+            { name: "SSD 1TB NVMe", precio: 350000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Ultrarrápido." }
+          ],
+          perifericos: [
+            { name: "Monitor 27'' 144Hz", precio: 1000000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Fluido y nítido." },
+            { name: "Teclado mecánico RGB", precio: 300000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Precisión y estilo." },
+            { name: "Mouse gamer avanzado", precio: 250000, img: "https://cdn-icons-png.flaticon.com/128/1010/1010983.png", detalles: "Alta precisión." },
+            { name: "Windows 11 Home", precio: 60000, img: "https://cdn-icons-png.flaticon.com/128/732/732225.png", detalles: "Última versión." }
+          ]
+        },
+        alto: {
+          nombre: "Gaming High-End",
+          componentes: [
+            { name: "CPU: i9-13900K", precio: 2400000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Máximo rendimiento." },
+            { name: "RAM: 64GB DDR5", precio: 1100000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Memoria ultrarrápida." },
+            { name: "GPU: RTX 4090", precio: 8000000, img: "https://cdn-icons-png.flaticon.com/128/1055/1055687.png", detalles: "Lo mejor del mercado." },
+            { name: "SSD 2TB NVMe", precio: 900000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Almacenamiento rápido." }
+          ],
+          perifericos: [
+            { name: "Monitor 32'' 4K 240Hz", precio: 4000000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Calidad insuperable." },
+            { name: "Teclado mecánico premium", precio: 600000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Máxima calidad." },
+            { name: "Mouse gamer profesional", precio: 500000, img: "https://cdn-icons-png.flaticon.com/128/1010/1010983.png", detalles: "Preciso y duradero." },
+            { name: "Windows 11 Pro", precio: 60000, img: "https://cdn-icons-png.flaticon.com/128/732/732225.png", detalles: "Sistema premium." }
+          ]
+        }
+      },
+
+      /* 👇 AGREGADO: DISEÑO GRÁFICO / EDICIÓN */
+      diseno: {
+        economico: {
+          nombre: "Diseño Básico",
+          componentes: [
+            { name: "CPU: Ryzen 5 5600G", precio: 600000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Procesador con gráficos integrados." },
+            { name: "RAM: 16GB DDR4", precio: 220000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Suficiente para Photoshop e Illustrator." },
+            { name: "GPU: Integrada Vega", precio: 0, img: "https://cdn-icons-png.flaticon.com/128/1055/1055687.png", detalles: "Sin tarjeta dedicada." },
+            { name: "SSD 512GB NVMe", precio: 200000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Rápido almacenamiento." }
+          ],
+          perifericos: [
+            { name: "Monitor 24'' IPS FHD", precio: 700000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Buena reproducción de color." },
+            { name: "Tableta digitalizadora básica", precio: 250000, img: "https://cdn-icons-png.flaticon.com/128/1005/1005141.png", detalles: "Ideal para bocetos." }
+          ]
+        },
+        medio: {
+          nombre: "Diseño Avanzado",
+          componentes: [
+            { name: "CPU: Intel i7-12700", precio: 1500000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Excelente en multitarea." },
+            { name: "RAM: 32GB DDR4", precio: 450000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Adecuada para edición pesada." },
+            { name: "GPU: RTX 3060", precio: 1800000, img: "https://cdn-icons-png.flaticon.com/128/1055/1055687.png", detalles: "Soporta renderizado 3D." },
+            { name: "SSD 1TB NVMe", precio: 350000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Espacio y velocidad." }
+          ],
+          perifericos: [
+            { name: "Monitor 27'' IPS 2K", precio: 1300000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Gran precisión de color." },
+            { name: "Tableta digitalizadora Wacom mediana", precio: 600000, img: "https://cdn-icons-png.flaticon.com/128/1005/1005141.png", detalles: "Más control creativo." }
+          ]
+        },
+        alto: {
+          nombre: "Diseño Profesional",
+          componentes: [
+            { name: "CPU: Intel i9-13900K", precio: 2400000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Máxima potencia para renders." },
+            { name: "RAM: 64GB DDR5", precio: 1100000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Fluidez absoluta." },
+            { name: "GPU: RTX 4080", precio: 6000000, img: "https://cdn-icons-png.flaticon.com/128/1055/1055687.png", detalles: "Potencia para 3D y 4K." },
+            { name: "SSD 2TB NVMe", precio: 900000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Espacio enorme." }
+          ],
+          perifericos: [
+            { name: "Monitor 32'' 4K IPS HDR", precio: 3500000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Colores ultra precisos." },
+            { name: "Tableta digitalizadora Wacom Pro", precio: 1500000, img: "https://cdn-icons-png.flaticon.com/128/1005/1005141.png", detalles: "Herramienta profesional." }
+          ]
+        }
+      },
+
+      /* 👇 AGREGADO: PROGRAMACIÓN */
+      programacion: {
+        economico: {
+          nombre: "Programación Básica",
+          componentes: [
+            { name: "CPU: Ryzen 3 4100", precio: 400000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Ideal para desarrollo web ligero." },
+            { name: "RAM: 8GB DDR4", precio: 120000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Suficiente para apps pequeñas." },
+            { name: "SSD 480GB", precio: 150000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Carga rápida." }
+          ],
+          perifericos: [
+            { name: "Monitor 22'' FHD", precio: 500000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Espacio decente de trabajo." },
+            { name: "Teclado básico", precio: 50000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Funcional y sencillo." }
+          ]
+        },
+        medio: {
+          nombre: "Programación Avanzada",
+          componentes: [
+            { name: "CPU: Ryzen 5 5600X", precio: 800000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Excelente para proyectos medianos." },
+            { name: "RAM: 16GB DDR4", precio: 220000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Perfecta para IDEs y contenedores." },
+            { name: "SSD 1TB NVMe", precio: 350000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Espacio amplio." }
+          ],
+          perifericos: [
+            { name: "Monitor dual 24'' IPS", precio: 1200000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Productividad máxima." },
+            { name: "Teclado mecánico", precio: 300000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Cómodo para largas horas." }
+          ]
+        },
+        alto: {
+          nombre: "Programación Profesional",
+          componentes: [
+            { name: "CPU: Intel i7-13700K", precio: 1800000, img: "https://cdn-icons-png.flaticon.com/128/1047/1047711.png", detalles: "Rendimiento brutal para VMs y compilación." },
+            { name: "RAM: 32GB DDR5", precio: 700000, img: "https://cdn-icons-png.flaticon.com/128/2860/2860871.png", detalles: "Perfecta para multitarea pesada." },
+            { name: "SSD 2TB NVMe", precio: 900000, img: "https://cdn-icons-png.flaticon.com/128/10316/10316639.png", detalles: "Gran almacenamiento." }
+          ],
+          perifericos: [
+            { name: "Setup dual monitor 27'' 2K", precio: 2500000, img: "https://cdn-icons-png.flaticon.com/128/3135/3135715.png", detalles: "Ideal para desarrollo profesional." },
+            { name: "Teclado mecánico premium", precio: 600000, img: "https://cdn-icons-png.flaticon.com/128/1223/1223673.png", detalles: "Comodidad extrema." }
+          ]
+        }
+      }
+    };
+
+    function mostrarRecomendacion() {
+      const uso = document.getElementById('uso').value;
+      const presupuesto = document.getElementById('presupuesto').value;
+      const resultado = document.getElementById('resultado');
+      resultado.innerHTML = '';
+
+      if (!uso || !presupuesto) {
+        resultado.innerHTML = "<p>🔔 Por favor selecciona una opción en ambos campos.</p>";
+        return;
+      }
+
+      const necesidadTexto = nombresNecesidad[uso] || "No definida";
+      const rec = recomendaciones[uso]?.[presupuesto];
+      if (!rec) {
+        resultado.innerHTML = "<p>❌ No hay recomendaciones para esta combinación.</p>";
+        return;
+      }
+
+      let total = 0;
+      const compHTML = rec.componentes.map(c => {
+        total += c.precio;
+        return `
+        <div class="item">
+          <img src="${c.img}" alt="${c.name}" />
+          <div class="info">
+            <span class="name">${c.name} - $${c.precio.toLocaleString("es-CO")} COP</span>
+            <span class="details">${c.detalles}</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      const perifHTML = rec.perifericos.map(p => {
+        total += p.precio;
+        return `
+        <div class="item">
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="info">
+            <span class="name">${p.name} - $${p.precio.toLocaleString("es-CO")} COP</span>
+            <span class="details">${p.detalles}</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      resultado.innerHTML = `
+        <div class="necesidad">💡 Necesidad seleccionada: ${necesidadTexto}</div>
+        <div class="section">
+          <h3>${rec.nombre}</h3>
+          <h4>🔧 Componentes principales:</h4>
+          ${compHTML}
+        </div>
+        <div class="section">
+          <h4>🖥️ Periféricos:</h4>
+          ${perifHTML}
+        </div>
+        <div class="total">💵 Total estimado: $${total.toLocaleString("es-CO")} COP</div>
+      `;
+    }
+  </script>
+</body>
+</html>
